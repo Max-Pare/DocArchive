@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Italian is the default (values/), matching the web client and the archive's
+    contents. Wording rules: sentence case, plain verbs, an action keeps its name
+    through the whole flow ("Salva modifiche" → "Salvato"), and every error says
+    what happened and what to do next.
+-->
+<resources>
+    <string name="app_name">DocArchive</string>
+    <string name="brand_stamp_caption">archivio medico di famiglia</string>
+    <string name="and">e</string>
+
+    <!-- Common actions -->
+    <string name="action_back">Indietro</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="action_retry">Riprova</string>
+    <string name="date_confirm">Conferma</string>
+    <string name="date_clear">Togli la data</string>
+
+    <!-- Sign in -->
+    <string name="login_tagline">Referti, esami e ricette della famiglia</string>
+    <string name="login_server">Indirizzo del server</string>
+    <string name="login_server_hint">archivio.esempio.it</string>
+    <string name="login_server_help">Lo stesso indirizzo che apri nel browser.</string>
+    <string name="login_server_change">Cambia</string>
+    <string name="login_cleartext_warning">Questo indirizzo non usa HTTPS: password e documenti viaggerebbero in chiaro.</string>
+    <string name="login_email">Email</string>
+    <string name="login_password">Password</string>
+    <string name="login_show_password">Mostra la password</string>
+    <string name="login_hide_password">Nascondi la password</string>
+    <string name="login_submit">Accedi</string>
+    <string name="login_submitting">Accesso in corso…</string>
+
+    <!-- Errors -->
+    <string name="error_server_address">Scrivi l’indirizzo del server, per esempio archivio.esempio.it.</string>
+    <string name="error_network">Il server non risponde. Controlla la connessione e l’indirizzo, poi riprova.</string>
+    <string name="error_tls">Non è stato possibile stabilire una connessione sicura con il server. Controlla l’indirizzo: il server deve usare HTTPS con un certificato valido.</string>
+    <string name="error_cleartext">Questa versione dell’app si collega solo a indirizzi HTTPS. Scrivi l’indirizzo con https://.</string>
+    <string name="error_not_docarchive">A questo indirizzo non risponde un server DocArchive. Controlla di aver scritto l’indirizzo che apri nel browser.</string>
+    <string name="error_credentials">Email o password non corretti.</string>
+    <string name="error_rate_limited">Troppi tentativi di accesso. Aspetta un minuto e riprova.</string>
+    <string name="error_expired">La sessione è scaduta. Accedi di nuovo.</string>
+    <string name="error_not_found">Questo documento non esiste più: potrebbe essere stato eliminato.</string>
+    <string name="error_user_exists">Esiste già un utente con questa email.</string>
+    <string name="error_too_large">Il file supera il limite di 25 MB.</string>
+    <string name="error_unsupported">Questo formato non si può archiviare. Usa PDF, JPG, PNG, TIFF o WEBP.</string>
+    <string name="error_empty_file">Il file è vuoto.</string>
+    <string name="error_unreadable">Non è stato possibile leggere il file. Prova a sceglierlo di nuovo.</string>
+    <string name="error_rejected_input">Il server ha rifiutato i dati inseriti. Controllali e riprova.</string>
+    <string name="error_server">Il server ha avuto un problema (errore %1$d). Riprova tra poco.</string>
+    <string name="error_unexpected">Il server ha risposto in modo inatteso (errore %1$d). Riprova.</string>
+    <string name="error_unexpected_local">L’operazione non è riuscita. Riprova.</string>
+
+    <!-- Archivio -->
+    <string name="library_title">Archivio</string>
+    <string name="library_search_hint">Cerca nel testo dei documenti</string>
+    <string name="library_search_clear">Cancella la ricerca</string>
+    <string name="library_filters">Filtri</string>
+    <plurals name="library_filters_active">
+        <item quantity="one">Filtri, %d attivo</item>
+        <item quantity="other">Filtri, %d attivi</item>
+    </plurals>
+    <string name="library_all_types">Tutti</string>
+    <string name="library_undated">Senza data</string>
+    <plurals name="library_count">
+        <item quantity="one">%d documento</item>
+        <item quantity="other">%d documenti</item>
+    </plurals>
+    <string name="library_from">dal %1$s</string>
+    <string name="library_to">al %1$s</string>
+    <string name="library_remove_filter">Togli il filtro %1$s</string>
+    <string name="library_empty_title">L’archivio è vuoto</string>
+    <string name="library_empty_body">Carica il primo documento: un referto, un esame, una ricetta. Il testo viene letto da solo e si potrà cercare.</string>
+    <string name="library_upload_first">Carica un documento</string>
+    <string name="library_no_results">Nessun documento corrisponde a questa ricerca.</string>
+    <string name="library_clear_filters">Azzera i filtri</string>
+    <string name="library_upload">Carica</string>
+    <string name="status_uploaded">In attesa della lettura del testo</string>
+    <string name="status_running">Lettura del testo in corso</string>
+    <string name="status_failed">Testo non leggibile</string>
+
+    <!-- Filters -->
+    <string name="filters_title">Filtri</string>
+    <string name="filters_period">Periodo</string>
+    <string name="filters_from">Dal</string>
+    <string name="filters_to">Al</string>
+    <string name="filters_any_date">Qualsiasi</string>
+    <string name="filters_tags">Tag</string>
+    <string name="filters_tags_hint">Mostra solo i documenti che hanno tutti i tag scelti.</string>
+    <string name="filters_no_tags">Non ci sono ancora tag. Si aggiungono dalla scheda di un documento.</string>
+    <string name="filters_reset">Azzera</string>
+    <string name="filters_apply">Mostra i documenti</string>
+
+    <!-- Upload -->
+    <string name="upload_title">Carica un documento</string>
+    <string name="upload_camera">Scatta una foto</string>
+    <string name="upload_camera_hint">Per un foglio di carta: referto, ricetta, impegnativa</string>
+    <string name="upload_file">Scegli un file</string>
+    <string name="upload_file_hint">PDF o immagine, fino a 25 MB</string>
+    <string name="upload_after">Dopo il caricamento il testo viene letto da solo. Data, tipo di visita e tag si possono compilare automaticamente o a mano.</string>
+    <string name="upload_preparing">Preparazione della foto…</string>
+    <string name="upload_progress">Caricamento di %1$s</string>
+    <string name="upload_progress_many">Caricamento %1$d di %2$d: %3$s</string>
+    <plurals name="upload_done">
+        <item quantity="one">%d documento caricato</item>
+        <item quantity="other">%d documenti caricati</item>
+    </plurals>
+    <string name="upload_partial">Caricati: %1$d. Non caricati: %2$d. %3$s</string>
+    <string name="upload_no_camera">Non c’è un’app fotocamera su questo telefono. Scegli un file.</string>
+
+    <!-- Account -->
+    <string name="account_open">Account</string>
+    <string name="account_signed_in_as">Accesso come</string>
+    <string name="account_server">Server</string>
+    <string name="account_users">Gestisci utenti</string>
+    <string name="account_sign_out">Esci</string>
+    <string name="account_sign_out_hint">Uscendo, i documenti scaricati su questo telefono vengono cancellati.</string>
+
+    <!-- Document -->
+    <string name="doc_share">Condividi</string>
+    <string name="doc_share_chooser">Condividi il documento</string>
+    <string name="doc_more">Altre azioni</string>
+    <string name="doc_open_with">Apri con un’altra app</string>
+    <string name="doc_no_app">Nessuna app installata può aprire questo file.</string>
+    <string name="doc_delete">Elimina</string>
+    <string name="doc_delete_title">Eliminare questo documento?</string>
+    <string name="doc_delete_body">Il file originale e i suoi dati vengono cancellati dall’archivio. Non si può annullare.</string>
+    <string name="doc_deleted">Documento eliminato</string>
+    <string name="doc_file_info">%1$s, %2$s</string>
+    <plurals name="doc_pages">
+        <item quantity="one">%d pagina</item>
+        <item quantity="other">%d pagine</item>
+    </plurals>
+    <string name="doc_fullscreen">Schermo intero</string>
+    <string name="doc_open_fullscreen">Apri il documento a schermo intero</string>
+    <string name="doc_preview_unavailable">L’anteprima dei file TIFF non è disponibile su Android.</string>
+    <string name="doc_date_label">data del documento</string>
+    <string name="doc_date_add">Aggiungi la data</string>
+    <string name="doc_date_change">Cambia la data</string>
+    <string name="doc_autofill">Compila automaticamente</string>
+    <string name="doc_autofill_running">Lettura del documento…</string>
+    <string name="doc_autofill_help">Legge di nuovo il testo e propone data, tipo di visita e tag. Non salva nulla da solo.</string>
+    <string name="doc_autofill_found">Trovati nel testo: %1$s. Controlla e salva.</string>
+    <string name="doc_autofill_part_date">la data</string>
+    <string name="doc_autofill_part_type">il tipo di visita</string>
+    <plurals name="doc_autofill_part_tags">
+        <item quantity="one">%d tag</item>
+        <item quantity="other">%d tag</item>
+    </plurals>
+    <string name="doc_autofill_nothing">Nel testo non ci sono indicazioni utili. Compila i campi a mano.</string>
+    <string name="doc_autofill_unreadable">Il testo di questo documento non è leggibile. Compila i campi a mano.</string>
+    <string name="doc_title">Titolo</string>
+    <string name="doc_title_hint">es. Emocromo completo</string>
+    <string name="doc_visit_type">Tipo di visita</string>
+    <string name="doc_visit_type_none">Nessuno</string>
+    <string name="doc_tags">Tag</string>
+    <string name="doc_tag_new">Nuovo tag</string>
+    <string name="doc_tag_hint">es. controllo annuale</string>
+    <string name="doc_tag_add">Aggiungi</string>
+    <string name="doc_notes">Note</string>
+    <string name="doc_ocr_text">Testo letto dal documento</string>
+    <string name="doc_save">Salva modifiche</string>
+    <string name="doc_saving">Salvataggio…</string>
+    <string name="doc_saved">Salvato</string>
+    <string name="doc_unsaved_title">Modifiche non salvate</string>
+    <string name="doc_unsaved_body">Se esci adesso, le modifiche a questo documento vanno perse.</string>
+    <string name="doc_unsaved_save">Salva</string>
+    <string name="doc_unsaved_discard">Esci senza salvare</string>
+
+    <!-- Viewer -->
+    <string name="viewer_close">Chiudi</string>
+    <string name="viewer_page">Pagina %1$d di %2$d</string>
+
+    <!-- Users -->
+    <string name="users_title">Utenti</string>
+    <string name="users_privacy">Ogni utente vede soltanto i propri documenti.</string>
+    <string name="users_add">Aggiungi utente</string>
+    <string name="users_new_title">Nuovo utente</string>
+    <string name="users_email">Email</string>
+    <string name="users_email_invalid">Scrivi un indirizzo email valido.</string>
+    <string name="users_password">Password</string>
+    <string name="users_password_hint">Almeno 8 caratteri</string>
+    <string name="users_password_short">La password deve avere da 8 a 128 caratteri.</string>
+    <string name="users_admin">Amministratore</string>
+    <string name="users_admin_hint">Può creare altri utenti</string>
+    <string name="users_create">Crea utente</string>
+    <string name="users_creating">Creazione…</string>
+    <string name="users_created">Utente creato: %1$s</string>
+    <string name="users_role_admin">Amministratore</string>
+    <string name="users_role_user">Utente</string>
+    <string name="users_since">%1$s, dal %2$s</string>
+</resources>

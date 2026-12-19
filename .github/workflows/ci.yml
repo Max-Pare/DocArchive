@@ -355,6 +355,58 @@ jobs:
         run: npm run build
 
   # ---------------------------------------------------------------------------
+  # 3b. Android client: unit tests, then the debug AND the minified release build.
+  #
+  #     The release build is not decoration. R8 is where an Android app breaks
+  #     without any test noticing: a stripped serializer or a renamed navigation
+  #     route compiles fine and crashes on first launch. Building it here at least
+  #     proves the shrinker config still resolves; the README's "minified build
+  #     against a dev server" check is what proves it still runs.
+  # ---------------------------------------------------------------------------
+  android:
+    name: android build
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: android
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # AGP 9 needs JDK 17+; 17 is what the project is built and tested with
+      # locally, so that is what CI runs (same no-matrix rule as the top of file).
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      # Also validates gradle-wrapper.jar against Gradle's published checksums, so
+      # a tampered wrapper in a PR fails here instead of executing.
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Unit tests
+        run: ./gradlew --no-daemon :app:testDebugUnitTest
+
+      - name: Debug and release builds
+        # The runner's preinstalled SDK has accepted licenses, so AGP fetches a
+        # missing compileSdk platform by itself.
+        run: ./gradlew --no-daemon :app:assembleDebug :app:assembleRelease
+
+      - name: Upload the debug APK
+        # Installable straight onto a phone for trying a PR. Debug builds also
+        # talk to http:// dev servers; release builds refuse to.
+        uses: actions/upload-artifact@v4
+        with:
+          name: docarchive-android-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+  # ---------------------------------------------------------------------------
   # 4. Smoke: build and boot the ACTUAL shipped stack, then use it over HTTP.
   #
   #    This job exists because of a real outage. backend/entrypoint.sh was

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paper from the first frame, so a cold start never flashes white or black. -->
+    <style name="Theme.DocArchive" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:colorAccent">@color/timbro</item>
+    </style>
+</resources>

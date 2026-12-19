@@ -77,6 +77,38 @@ updates:
           - minor
           - patch
 
+  # --- Android client: android/gradle/libs.versions.toml + the Gradle wrapper -
+  - package-ecosystem: gradle
+    directory: /android
+    schedule:
+      interval: weekly
+      day: monday
+      time: "05:00"
+      timezone: Europe/Rome
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps(android)"
+    labels:
+      - dependencies
+      - android
+    groups:
+      # First match wins, so this stays above the catch-all. The Android Gradle
+      # Plugin compiles Kotlin itself (AGP 9 built-in Kotlin), and the Compose and
+      # serialization compiler plugins share the `kotlin` version entry, so a solo
+      # bump of either side can leave a toolchain AGP refuses to configure.
+      toolchain:
+        applies-to: version-updates
+        patterns:
+          - "com.android.*"
+          - "org.jetbrains.kotlin*"
+      android-minor-and-patch:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+
   # --- Base images: backend/Dockerfile, frontend/Dockerfile, docker-compose.yml
   # `directories` (plural) so one entry covers both Dockerfiles and the compose
   # file's pinned images (postgres:16-alpine, caddy:2-alpine, nginx:1.27-alpine).
