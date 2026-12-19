@@ -6,6 +6,8 @@ tags + full-text search**. Per-user private data, JWT auth, files encrypted at r
 
 - **Backend:** FastAPI + SQLAlchemy + Postgres, Tesseract OCR (native).
 - **Frontend:** React + TypeScript (Vite), React Query.
+- **Android:** native Kotlin + Jetpack Compose client for the same API, in
+  [`android/`](android/README.md) (photo capture, share-to-upload).
 - **Deploy:** Docker Compose (Postgres, backend, frontend, Caddy reverse proxy w/ auto-HTTPS).
 
 ## SLOP WARNING

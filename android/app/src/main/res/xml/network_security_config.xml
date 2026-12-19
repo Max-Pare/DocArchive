@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Release builds speak HTTPS only: the password and every document cross this
+    connection. A real deployment gets a certificate from Caddy automatically (see
+    the Caddyfile). Debug builds override this in src/debug to reach a local stack.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A referto in biro blue, with the date stamp pressed across its corner. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- The sheet, with its folded corner. -->
+    <path android:fillColor="#1B2A4E" android:pathData="M33,27 L57,27 L66,36 L66,76 L33,76 Z" />
+    <path android:fillColor="#56607A" android:pathData="M57,27 L57,36 L66,36 Z" />
+    <!-- Lines of text. -->
+    <path android:fillColor="#F5F8F2" android:pathData="M38.5,41h22v2.6h-22z" />
+    <path android:fillColor="#F5F8F2" android:pathData="M38.5,47.5h22v2.6h-22z" />
+    <path android:fillColor="#F5F8F2" android:pathData="M38.5,54h14v2.6h-14z" />
+    <!-- The stamp: double frame, a bar of date inside. -->
+    <group android:pivotX="64" android:pivotY="66" android:rotation="-8">
+        <path android:fillColor="#F5F8F2" android:pathData="M49,56.5h30v19h-30z" />
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#6A2C7F"
+            android:strokeWidth="2.6"
+            android:pathData="M50.3,57.8h27.4v16.4h-27.4z" />
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#6A2C7F"
+            android:strokeWidth="0.9"
+            android:pathData="M53.2,60.7h21.6v10.6h-21.6z" />
+        <path android:fillColor="#6A2C7F" android:pathData="M56.5,64.3h15v3.4h-15z" />
+    </group>
+</vector>

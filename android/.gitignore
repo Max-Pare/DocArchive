@@ -1,0 +1,20 @@
+# Gradle / Android Studio
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+captures/
+.cxx/
+.externalNativeBuild/
+
+# Signing material never belongs in the repo.
+*.jks
+*.keystore
+keystore.properties
+
+# The repo root ignores every `data/` directory, because that is where uploaded
+# medical files live at runtime. A Kotlin package named `data` is source code,
+# not data: re-include exactly those, nothing else.
+!app/src/*/kotlin/**/data/

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Where the camera app writes a new photo. -->
+    <cache-path name="capture" path="capture/" />
+    <!-- Originals named for sharing ("Condividi", "Apri con un'altra app"). -->
+    <cache-path name="share" path="share/" />
+</paths>
